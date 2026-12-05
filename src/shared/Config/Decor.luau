@@ -128,8 +128,8 @@ Decor.Themes = {
 	steamHall = T({ wall = "Brick", wallMat = "Brick", wain = "Iron", wainMat = "Metal", floor = "Iron", floorMat = "DiamondPlate",
 		p = { kind = "grating", a = "Iron", b = "Coal", cell = 2 }, ceil = "Iron", ceilMat = "Metal", light = { 255, 150, 70 }, trim = "Copper",
 		kit = "pipes", art = { "sconce", "blueprint" }, artCount = 4 }),
-	wineCellar = T({ wall = "Brick", wallMat = "Brick", wain = "Mahogany", wainMat = "Wood", floor = "Stone", floorMat = "Cobblestone",
-		ceil = "Brick", ceilMat = "Brick", light = { 255, 170, 90 }, trim = "Copper", kit = "wine", art = { "sconce", "landscape" }, artCount = 3 }),
+	pantryCellar = T({ wall = "Brick", wallMat = "Brick", wain = "Mahogany", wainMat = "Wood", floor = "Stone", floorMat = "Cobblestone",
+		ceil = "Brick", ceilMat = "Brick", light = { 255, 170, 90 }, trim = "Copper", kit = "pantry", art = { "sconce", "landscape" }, artCount = 3 }),
 	boiler = T({ wall = "Charcoal", wallMat = "CorrodedMetal", wain = "Iron", wainMat = "Metal", floor = "Iron", floorMat = "DiamondPlate",
 		p = { kind = "grating", a = "Iron", b = "Coal", cell = 2 }, ceil = "Iron", ceilMat = "Metal", light = { 255, 110, 60 }, trim = "Copper",
 		kit = "boiler", art = { "blueprint" }, artCount = 2 }),
@@ -149,7 +149,7 @@ Decor.Themes = {
 		kit = "grotto", art = { "sconce", "botanical" }, artCount = 3, plants = 2 }),
 }
 
--- Art pieces: the procedural look (ArtGui) is always available. When Murali uploads the original
+-- Art pieces: the procedural look (ArtGui) is always available. When the studio owner uploads the original
 -- generated paintings in roblox/clockwork-masquerade/art/ to Creator Hub (Decals), paste their
 -- asset ids here and the matching kind shows the real painting instead (0 = procedural).
 Decor.DecalIds = {

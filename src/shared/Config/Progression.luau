@@ -13,7 +13,7 @@ return {
 	-- Badges: ids are created in Creator Hub (badge creation can cost Robux = Gate 4); 0 = not yet
 	-- created, the badge is still recorded in the save and awarded once its id is filled in.
 	Badges = {
-		Welcome = { id = 0, name = "Welcome to Sterling Manor", desc = "Play your first masquerade" },
+		Welcome = { id = 0, name = "Welcome to Sterling Castle", desc = "Play your first masquerade at Sterling Castle" },
 		FirstDawn = { id = 0, name = "First Dawn", desc = "Win a match as a guest" },
 		PhantomWin = { id = 0, name = "Masked Menace", desc = "Win a match as a Phantom" },
 		ChiefEngineer = { id = 0, name = "Chief Engineer", desc = "Repair 10 breakers (total)" },

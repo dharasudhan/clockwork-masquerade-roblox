@@ -2,7 +2,7 @@
 -- (floor pattern, glass roof / star dome, chandelier colour) plus a furniture kit (library
 -- bookcases + ladders, dining table + chairs + candelabra, kitchen stove + counters + copper pots,
 -- greenhouse planters under a glass roof, billiard table + cue rack, piano + gramophone, Tesla
--- coils + workbenches, telescope under a star dome, beds + wardrobes, barrels + wine racks,
+-- coils + workbenches, telescope under a star dome, beds + wardrobes, crates + pantry shelves,
 -- furnace + pipes, ...) and wall art (ArtGui: portraits, landscapes, blueprints, clocks, mirrors,
 -- banners, sconces) on door-free stretches, rugs and potted plants.
 -- Everything here is non-colliding (walkers and bots never snag) and axis-aligned where it can
@@ -1105,38 +1105,61 @@ function Kits.pipes(f, r, b)
 	end
 end
 
-function Kits.wine(f, r, b)
+function Kits.pantry(f, r, b)
+	-- v1.6.4: the Pantry Cellar (was the Wine Cellar): stacked supply crates, flour sacks, shelves of
+	-- preserve jars and a sorting table. No alcohol anywhere (family audience / maturity questionnaire).
 	local cx, cz = ManorLayout.centre(r)
 	for k = 0, 5 do
 		local x = cx - 12 + (k % 3) * 12
 		local z = cz - 6 + math.floor(k / 3) * 12
-		cyl(f, "Barrel", x, b + 2.1, z, 4, 3.4, if k % 2 == 0 then "Oak" else "Walnut", M.Wood, false)
-		cyl(f, "BarrelHoop", x, b + 2.1, z, 0.3, 3.6, "Iron", M.Metal, false)
+		local wood = if k % 2 == 0 then "Oak" else "Walnut"
+		deco(f, "Crate", x - 1.8, x + 1.8, b, b + 3.4, z - 1.8, z + 1.8, wood, M.Wood)
+		deco(f, "CrateBand", x - 1.85, x + 1.85, b + 1.5, b + 1.9, z - 1.85, z + 1.85, "Iron", M.Metal)
+		if k % 3 ~= 1 then
+			deco(f, "Crate", x - 1.3, x + 1.3, b + 3.4, b + 5.8, z - 1.3, z + 1.3, if wood == "Oak" then "Walnut" else "Oak", M.Wood)
+		else
+			ball(f, "FlourSack", x, b + 4.4, z, 2.4, "Cream", M.Fabric)
+		end
 	end
-	-- wine racks (honeycomb drawn on the face) on the long walls
+	-- pantry shelves (rows of preserve jars drawn on the face) on the long walls
+	local jarColors = { "Amber", "Crimson", "Emerald", "Cream", "Copper" }
 	for _, side in { "N", "S" } do
 		for _ = 1, 2 do
 			wallUnit(f, r, side, 8, function(at)
-				local rack = wallThing(f, r, side, at, 8, 0.1, 1.6, b, b + 8, "WineRack", "Mahogany")
+				local shelf = wallThing(f, r, side, at, 8, 0.1, 1.6, b, b + 8, "PantryShelf", "Mahogany")
 				local sg = Instance.new("SurfaceGui")
-				sg.Name = "Bottles"
+				sg.Name = "Jars"
 				sg.Face = IntoRoom[side]
 				sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 				sg.PixelsPerStud = 12
 				sg.MaxDistance = 60
-				sg.Parent = rack
-				for i = 0, 5 do
-					for j = 0, 5 do
-						local bt = Instance.new("Frame")
-						bt.Name = "Bottle"
-						bt.BorderSizePixel = 0
-						bt.BackgroundColor3 = color(if (i + j) % 3 == 0 then "Emerald" else "Burgundy")
-						bt.Position = UDim2.fromScale(0.04 + i * 0.16, 0.04 + j * 0.16)
-						bt.Size = UDim2.fromScale(0.11, 0.11)
-						bt.Parent = sg
+				sg.Parent = shelf
+				for j = 0, 3 do
+					local plank = Instance.new("Frame")
+					plank.Name = "Plank"
+					plank.BorderSizePixel = 0
+					plank.BackgroundColor3 = color("WalnutDark")
+					plank.Position = UDim2.fromScale(0, 0.22 + j * 0.25)
+					plank.Size = UDim2.fromScale(1, 0.03)
+					plank.Parent = sg
+					for i = 0, 4 do
+						local jar = Instance.new("Frame")
+						jar.Name = "Jar"
+						jar.BorderSizePixel = 0
+						jar.BackgroundColor3 = color(jarColors[(i + j) % #jarColors + 1])
+						jar.Position = UDim2.fromScale(0.05 + i * 0.19, 0.08 + j * 0.25)
+						jar.Size = UDim2.fromScale(0.13, 0.14)
+						jar.Parent = sg
 						local c = Instance.new("UICorner")
-						c.CornerRadius = UDim.new(0.5, 0)
-						c.Parent = bt
+						c.CornerRadius = UDim.new(0.2, 0)
+						c.Parent = jar
+						local lid = Instance.new("Frame")
+						lid.Name = "Lid"
+						lid.BorderSizePixel = 0
+						lid.BackgroundColor3 = color("Brass")
+						lid.Position = UDim2.fromScale(0.1, -0.12)
+						lid.Size = UDim2.fromScale(0.8, 0.2)
+						lid.Parent = jar
 					end
 				end
 			end)
@@ -1144,7 +1167,8 @@ function Kits.wine(f, r, b)
 	end
 	tableAt(f, cx + 16, cz + 20, b, 4, 4, "Oak", "WalnutDark")
 	for _, dx in { -0.8, 0.8 } do
-		cyl(f, "WineBottle", cx + 16 + dx, b + 3.95, cz + 20, 1.6, 0.5, "Emerald", M.Glass, true)
+		cyl(f, "PreserveJar", cx + 16 + dx, b + 3.75, cz + 20, 1.2, 0.8, if dx < 0 then "Amber" else "Crimson", M.Glass, true)
+		cyl(f, "JarLid", cx + 16 + dx, b + 4.4, cz + 20, 0.15, 0.85, "Brass", M.Metal, true)
 	end
 end
 

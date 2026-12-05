@@ -2,7 +2,7 @@
 -- -> Dawn -> Night 2 -> Dawn -> Night 3 (Day, Showdown, Overdrive) -> Results -> Lobby, forever.
 -- See Config/Nights.
 return {
-	Version = "v1.6.3", -- build label (workspace attribute CM_Version)
+	Version = "v1.6.4", -- build label (workspace attribute CM_Version)
 	LobbySeconds = 30,
 	-- v1.5.2: the skippable story intro plays between the lobby and Day 1. The client intro shots
 	-- run ~39 s; the phase is a hard cap so a stuck client never holds the match hostage.

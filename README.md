@@ -3,8 +3,8 @@
 (Formerly "Mystery at Sterling Manor"; the manor got its castle dress-up in v1.5.1. Room ids and code names are unchanged.)
 
 Ottran Studios · Rojo + Luau · **M1.1 — "enormous manor" update** of the M1 core-loop slice (built Oct 28 2026
-from Murali's playtest: "the time is too less for the game. have more items and more rooms, make the mansion
-enormous" + "wall edges flicker"). Asymmetric chase with light sabotage: guests repair Sterling Manor's grid;
+from the studio's playtest: "the time is too less for the game. have more items and more rooms, make the mansion
+enormous" + "wall edges flicker"). Asymmetric chase with light sabotage: guests repair Sterling Castle's grid;
 1–2 Phantoms hide among them by day and hunt by night. Tagged guests become Electro-Wisps and keep playing.
 Secular 1920s inventor / steampunk-neon look, family-safe, **no ghosts** (deliberately not Ghost Mansion's look).
 
@@ -13,7 +13,7 @@ Secular 1920s inventor / steampunk-neon look, family-safe, **no ghosts** (delibe
 > 3 nights (Breaker → Blueprint Archives → Dawn Reboot finale), Expose voting, Mechanist/Illuminator gadgets,
 > progression / save v2 / daily / 9 badges, cosmetic shop (all Robux ids **0** = disabled), keyboard + gamepad input,
 > console safe area + portrait HUD, skippable 7-shot intro + guided first match. Bot-only balance: **44 % guest wins**.
-> Store kit + Murali's release checklist: `../store/` (`RELEASE-CHECKLIST.md`). Credits: `CREDITS.md`.
+> Store kit + the studio's release checklist: `../store/` (`RELEASE-CHECKLIST.md`). Credits: `CREDITS.md`.
 
 > **v1.2 (Oct 30 2026)** — merged from branch `upgrade/v1.2` (see `docs/UPGRADE-NOTES.md`): v1.1 monetization rework
 > (4 passes / 9 products, all ids **0**), daily/weekly quests + co-play ×1.1 + friend quest, Season 1 track (inactive
@@ -27,7 +27,10 @@ Secular 1920s inventor / steampunk-neon look, family-safe, **no ghosts** (delibe
 > premium XP rounding, tier-sorted reward lines, night Phantom ribbon hidden). All Robux ids still **0**; season
 > still unscheduled. Bot-only balance (30 matches): **50 % guest wins**. Build label `v1.4`.
 
-> **v1.6.3 (Oct 30 2026)** — merged from Murali's branch `upgrade/v1.6` (+ PR #4's server intro phase) with Hark's review
+> **v1.6.4 (Dec 5 2026)** — pre-launch fixes: B1 **Pantry Cellar** (was Wine Cellar; no alcohol anywhere), "© 2026
+> Ottran Studios" credit line in Settings, "Welcome to Sterling Castle" badge. Build label `v1.6.4`, private place v25.
+
+> **v1.6.3 (Oct 30 2026)** — merged from the studio's branch `upgrade/v1.6` (+ PR #4's server intro phase) with Hark's review
 > fixes (see `docs/UPGRADE-NOTES.md`): Castle Sterling renames + facade crown/towers/banners + gatehouse, story intro at
 > the doors (Intro phase, ack gate, 45 s cap), Hall of Fame board (top 10 all-time wins, OrderedDataStore), role-safe
 > mid-match scoreboard (Tab / L3 / Settings), Grotto Baths pool room on B1 (scatter-safe), four in-match cosmetic Robux
@@ -51,9 +54,9 @@ but Lighting is `Future` and there has been **no real-device test** yet. If a lo
 first switch Lighting to `ShadowMap`, then cut SurfaceGui art per room (`Config/Decor`), then lower
 StreamingTargetRadius to 160. Watch MicroProfiler + Developer Console (Memory → PlaceMemory) on the first phone test.
 
-Roblox target: universe `10773325724`, root place `80777289760756` (Murali's private experience, formerly
+Roblox target: universe `10773325724`, root place `80777289760756` (Ottran Studios' private experience, formerly
 "GhostMansionTest", repurposed). **Private. No Robux products.** Never touch universe `10773325904` (Ghost Mansion) —
-`scripts/luau_exec.py` refuses it. Build label: workspace attribute `CM_Version` (now `v1.6.3`).
+`scripts/luau_exec.py` refuses it. Build label: workspace attribute `CM_Version` (now `v1.6.4`).
 
 ## M1.1 rules and numbers (all in `src/shared/Config/*`, data-driven)
 
@@ -94,14 +97,14 @@ a known string, phase, state, count, per-item cooldown, plus the global Action l
 Interpretation notes (unchanged from M1): Wisps help the Phantoms; reaching 100 % ends the night at once; an
 unfinished night is a Phantom win in M1.x.
 
-## Map (Sterling Manor, 3 levels; `Config/Manor` + `Logic/ManorLayout`)
+## Map (Sterling Castle, 3 levels; `Config/Manor` + `Logic/ManorLayout`)
 
 Rooms are rectangles per level (LevelHeight 20, RoomHeight 16, DoorHeight 12); doors join rooms on a shared edge at
 a level. **Ground**: Grand Ballroom (2 storeys, spawn ring), Foyer, North/West/East Corridors, Library, Billiard Room,
 Music Room, Inventor's Laboratory, Dining Hall, Kitchen, Map Room, Clock Workshop, Conservatory, Greenhouse.
 **Upper**: Gallery Balcony (inside the ballroom's upper half, brass railing), Portrait Hall, West/East Landing,
 Observatory Dome, Telegraph Room, Clocktower Loft, West/East Guest Suite, Drafting Room, Trophy Room, Tea Salon,
-Clock Mezzanine, Linen Room. **Basement**: Steam Corridor, Wine Cellar, Boiler Room, Generator Vault, Coal Store,
+Clock Mezzanine, Linen Room. **Basement**: Steam Corridor, Pantry Cellar, Boiler Room, Generator Vault, Coal Store,
 Laundry. **Connections**: West + East Grand Stair (ground↔upper), Service Stair (basement↔ground), Service Lift
 (3 stops; "Up/Down" prompts) → every floor has loops, no dead-end floors. 64 doors, each with a brass name plate on
 both faces ("LIBRARY / GROUND FLOOR", "WEST GRAND STAIR / UP TO UPPER FLOOR"). Room dressing kits (shelves,
@@ -192,9 +195,15 @@ and retries 5×.
 ## Studio settings to set by hand (scripts can't)
 
 Max Players **10**; Enable Studio Access to API Services (to test saves in Studio); keep the experience **Private**
-until Gate 6; rename the experience from "GhostMansionTest" when Murali wants.
+until Gate 6; rename the experience from "GhostMansionTest" when the studio is ready.
 
 ## Status
+
+**Dec 5 2026 — v1.6.4** (pre-launch fixes: Pantry Cellar replaces the Wine Cellar, no alcohol anywhere, "© 2026
+Ottran Studios" line in Settings + store description, "Welcome to Sterling Castle" badge, studio-name-only credits):
+local 155/155 specs, place verify 56/56, engine smoke 0 failures; cloud 156/156, boot OK (v1.6.4), real-engine bot
+match OK, audio 26/26; balance 12/30 = 40 % guest wins. **Published privately as place version 25**; universe read
+back PRIVATE. See `docs/UPGRADE-NOTES.md`.
 
 **Oct 30 2026 — v1.6.3** (Hall of Fame, scoreboard, Grotto Baths, in-match specials, Castle Sterling, intro at the
 doors): local 140/140 specs, place verify 56/56, engine smoke 0 failures (z-fight scan 3,373 boxes clean). Balance 44
@@ -228,7 +237,7 @@ back as PRIVATE. Store kit in `../store/` (mirrored to `docs/store/` on GitHub).
 
 ### Oct 28 2026
 
-M1 built, tested, published (place v5) and playtested by Murali. **M1.1** (this version): local 59/59 specs + 21/21
+M1 built, tested, published (place v5) and playtested by the studio. **M1.1** (this version): local 59/59 specs + 21/21
 smoke steps, 0 z-fight faces; cloud 60/60 specs, boot OK (real-engine z-fight scan clean), real-engine bot round OK
 (3/3 floors, lift rides, items), audio 14/14; published privately as **place version 8** (experience still PRIVATE).
 Bot-only balance after 3 tuning passes: **guest win ~20 % (13/66)** — below the 40–50 % target, see milestones.

@@ -1,5 +1,5 @@
 -- Night 2 "Blueprint Archives" (GDD): by Day, 3 blueprint pages hide in 3 of the manor's 8
--- cabinets (Library, Drafting Loft, Map Room, Study, Wine Cellar, Trophy Room, Attic Storeroom,
+-- cabinets (Library, Drafting Loft, Map Room, Study, Pantry Cellar, Trophy Room, Attic Storeroom,
 -- Tower Lookout). Anyone who looks like a guest can search a cabinet (hold 1.5 s). Phantoms can
 -- trap up to 2 cabinets per Day: the next searcher gets ink on their screen for 3 s and an alarm
 -- tells everyone the room. By Night, guests carrying pages slot them into the projector in the

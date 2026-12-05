@@ -649,6 +649,14 @@ step("v1.6: Hall of Fame board (10 rows + empty state, paints top 10), Castle St
 	local wp = gd.PoolWater.CFrame.Position
 	local pool = Manor.Pools[1]
 	assert(math.abs(wp.X - pool.x) < 0.01 and math.abs(wp.Z - pool.z) < 0.01 and wp.Y < -18, "pool position")
+	-- v1.6.4: the B1 cellar is the Pantry Cellar: pantry decor built, nothing alcoholic in the map
+	local pd = map.Manor.Decor:FindFirstChild("Decor_pantryCellar")
+	assert(pd and pd:FindFirstChild("Crate") and pd:FindFirstChild("PantryShelf", true) and pd:FindFirstChild("PreserveJar"), "pantry decor")
+	assert(map.Manor.Rooms.pantryCellar:GetAttribute("RoomName") == "Pantry Cellar", "pantry room name")
+	for _, d in game:GetService("Workspace"):GetDescendants() do
+		local n = string.lower(d.Name)
+		assert(not (string.find(n, "wine", 1, true) or string.find(n, "bottle", 1, true) or string.find(n, "champagne", 1, true) or string.find(n, "beer", 1, true)), "alcohol prop in map: " .. d:GetFullName())
+	end
 	-- DUMP_PARTS=path: export the v1.6 geometry (real built parts) for the shots/v1.6 renders
 	if process.env.DUMP_PARTS then
 		local out = {}
@@ -667,10 +675,15 @@ step("v1.6: Hall of Fame board (10 rows + empty state, paints top 10), Castle St
 		add(map.Facade, "facade")
 		add(gd, "grotto")
 		add(map.Manor.Rooms.grotto, "grotto")
+		add(pd, "pantry")
+		add(map.Manor.Rooms.pantryCellar, "pantry")
 		for _, w in map.Manor.Walls:GetChildren() do
 			local p0 = w.CFrame.Position
 			if p0.Y > -1 and p0.Z > 56 and math.abs(p0.X) < 95 then
 				table.insert(out, { region = "front", name = w.Name, shape = "Block", p = { p0.X, p0.Y, p0.Z }, r = { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, s = { w.Size.X, w.Size.Y, w.Size.Z }, c = { w.Color.R, w.Color.G, w.Color.B }, t = w.Transparency, m = w.Material.Name })
+			end
+			if p0.Y < -1 and p0.X > -46 and p0.X < 4 and p0.Z > -34 and p0.Z < 34 then
+				table.insert(out, { region = "pantry", name = w.Name, shape = "Block", p = { p0.X, p0.Y, p0.Z }, r = { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, s = { w.Size.X, w.Size.Y, w.Size.Z }, c = { w.Color.R, w.Color.G, w.Color.B }, t = w.Transparency, m = w.Material.Name })
 			end
 			if p0.Y < -1 and p0.X > -44 and p0.X < 14 and p0.Z > 52 and p0.Z < 80 then
 				table.insert(out, { region = "grotto", name = w.Name, shape = "Block", p = { p0.X, p0.Y, p0.Z }, r = { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, s = { w.Size.X, w.Size.Y, w.Size.Z }, c = { w.Color.R, w.Color.G, w.Color.B }, t = w.Transparency, m = w.Material.Name })
@@ -2412,6 +2425,13 @@ step("menus with a gamepad: shop / class / settings / vote / items open, first b
 	local row1 = Menus.frame():FindFirstChild("Row1", true)
 	assert(row1 and string.find(row1:FindFirstChild("Name").Text, "Ada", 1, true), "scoreboard rows")
 	assert(not string.find(row1:FindFirstChild("Counts").Text, "🔧", 1, true), "repairs shown mid-match")
+	Menus.close()
+	-- v1.6.4: Settings carries the studio credit line under the button grid
+	Menus.open("Settings")
+	local credit = Menus.frame():FindFirstChild("Credits", true)
+	assert(credit and credit:IsA("TextLabel") and string.find(credit.Text, "© 2026 Ottran Studios", 1, true), "credits line")
+	local cgrid = Menus.frame():FindFirstChild("Grid", true)
+	assert(cgrid and cgrid.Size.Y.Offset == -24 and credit.Position.Y.Offset == -20 and credit.Size.Y.Offset == 20, "credit line overlaps the grid")
 	Menus.close()
 	-- v1.6.3 in-match specials: every one says Coming soon (ids 0) and a tap never prompts
 	Menus.open("Specials")

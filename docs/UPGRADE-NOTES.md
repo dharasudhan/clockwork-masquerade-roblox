@@ -1,6 +1,30 @@
+# Clockwork Masquerade — v1.6.4 (Dec 5, 2026): pre-launch fixes
+
+Approved by Ottran Studios on 5 Dec 2026. No gameplay values changed.
+1. **Pantry Cellar.** The B1 "Wine Cellar" is now the **Pantry Cellar** (room id `pantryCellar`, theme `pantryCellar`,
+   kit `Kits.pantry`): supply crates (some stacked), flour sacks, four pantry shelves with rows of preserve jars
+   (SurfaceGui), and a sorting table with two preserve jars. Same footprint, doors, chests, cabinet `cab5`, lights and
+   non-colliding decor, so routes, scatter spots and the Archives night are unchanged. Wine racks, bottles and barrels
+   are gone.
+2. **Alcohol sweep.** The cellar was the only alcohol in the game. The "Teacup Toast ☕" emote (v1.6) shows a teacup.
+   "bar" appears only as UI progress bars and the light barrier, and "toast" only as notification toasts. New guards:
+   `tests/specs/V164.spec.luau` (no alcohol words or emoji in any player-facing Config module, Pantry Cellar present,
+   badge name), the engine smoke and the cloud boot check (no Wine/Bottle-named instance in the built map).
+3. **Credits.** "© 2026 Ottran Studios · v1.6.4" sits as a small line at the bottom of the Settings panel (grid shortened by
+   24 px so it never overlaps a button; TextScaled 10-14 px). The store description ends "© 2026 Ottran Studios" (979/1000).
+4. **Badge.** Welcome badge display name is "Welcome to Sterling Castle" (desc "Play your first masquerade at Sterling
+   Castle"). The id stays 0. CREDITS title now says Sterling Castle.
+5. **Studio name only.** The owner's personal name was removed from CREDITS, README, these notes, code comments and the
+   store kit; the credit reads Ottran Studios. Git history and commit authorship are unchanged.
+6. Tests: local 155/155 specs, place verify 56/56, engine smoke 0 failures; cloud 156/156, boot OK (v1.6.4, pantry
+   cellar OK), real-engine bot match OK, audio 26/26; balance 12/30 = 40 % guest wins (6 seeds, no gameplay change).
+   Published privately as place version 25; universe read back PRIVATE.
+
+---
+
 # Clockwork Masquerade — v1.6.3 (Oct 30, 2026): Hall of Fame, scoreboard, Grotto Baths, in-match specials
 
-Murali's branch `upgrade/v1.6` (head 4ebd8cd, 11 commits on top of main 180dceb) carried v1.5.1 Castle Sterling,
+The studio's branch `upgrade/v1.6` (head 4ebd8cd, 11 commits on top of main 180dceb) carried v1.5.1 Castle Sterling,
 v1.6.1 Hall of Fame + scoreboard, v1.6.2 Grotto Baths and v1.6.3 in-match Robux specials. Hark reviewed every file,
 merged it into main as a sync commit and fixed what the push left out (below). Build label `v1.6.3`.
 The branch's own copy of this file had been cut to the v1.5.1 + v1.4.1 sections and stopped mid-way at "## Tests";
@@ -83,7 +107,7 @@ branch's 11 commits only touch the 20 files listed in the PR, every other file i
 - **Published privately as place version 23** (Published; versions 21-22 were Saved test uploads). Universe read back
   `visibility: PRIVATE` (Open Cloud v2), experience still named "GhostMansionTest", voice chat on, server size 8.
 
-## For Murali
+## For the studio owner
 
 - Create in Creator Hub when ready (Gate 4/5): the four v1.6.3 developer products (names/prices above) and send the ids;
   until then they show "Coming soon". Nothing was created or priced.
@@ -95,7 +119,7 @@ branch's 11 commits only touch the 20 files listed in the PR, every other file i
 # Clockwork Masquerade — v1.5.1 Castle Sterling (Oct 30, 2026)
 
 The manor gets its castle dress-up (cosmetic only — zero changes to rooms, collision, spawns,
-items, breakers or any match logic). Approved direction from Murali's five questions: castle
+items, breakers or any match logic). Approved direction from the studio's five questions: castle
 skin now, swimming pool (Grotto Baths) later as v1.5.4.
 
 ## New geometry (all in `server/ManorBuilder.luau`)
@@ -122,11 +146,11 @@ skin now, swimming pool (Grotto Baths) later as v1.5.4.
   `Config/Nights.luau`.
 - Title board line 2: "Mystery at Sterling **Castle**"; intro shot 1: "Welcome to Sterling
   **Castle**!"; build label v1.5.1.
-- Left alone on purpose: the "Welcome to Sterling Manor" badge display name in
+- Left alone on purpose (renamed in v1.6.4 to "Welcome to Sterling Castle"): the welcome badge display name in
   `Config/Progression.luau` (badge ids are all 0 until Gate 4/5 — the real name is set in the
   Creator Dashboard when the badge is created) and "Sterling Manor" in code comments.
 
-## Before merge (Murali)
+## Before merge (studio owner)
 
 - `./scripts/test.sh`: the Coplanar pass over every part is the one to watch (all new parts
   embed instead of touch); place verify and the engine smoke part budget (300–6000) should
@@ -163,7 +187,7 @@ skin now, swimming pool (Grotto Baths) later as v1.5.4.
 
 # Clockwork Masquerade — v1.4.1 night shroud + Dawn Scatter (Oct 30, 2026)
 
-Approved by Murali on Oct 30. Both changes close the last two ways to identify a Phantom by
+Approved by Ottran Studios on Oct 30. Both changes close the last two ways to identify a Phantom by
 something other than its behaviour: its own avatar outfit at night, and where it was last seen
 when the night ended.
 

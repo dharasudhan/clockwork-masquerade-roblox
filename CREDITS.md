@@ -1,6 +1,6 @@
-# Credits — The Clockwork Masquerade: Mystery at Sterling Manor
+# Credits — The Clockwork Masquerade: Mystery at Sterling Castle
 
-Original concept and game design: **Murali Dhara Sudhan (Ottran Studios)**. All game code in
+Original concept and game design: **Ottran Studios**. © 2026 Ottran Studios. All game code in
 `src/`, `tests/` and `scripts/` was written for this project (Oct 2026).
 
 ## Third-party code (vendored, license-compatible)
@@ -112,7 +112,7 @@ Audio: the clock-strike chime re-uses the verified Gong 1846269128. No new asset
 ## v1.6 (Oct 30 2026): Hall of Fame + scoreboard + Grotto Baths
 
 `server/FameService`, `Logic/Fame`, `Logic/Score`, the Grotto Baths kit and the castle geometry were written for this repo
-(Murali's v1.6 branch + Hark's review). No code copied. Researched first for the Hall of Fame:
+(the studio's v1.6 branch + Hark's review). No code copied. Researched first for the Hall of Fame:
 - **Roblox creator-docs, "Create a leaderboard"** (CC-BY-4.0 docs) —
   https://github.com/Roblox/creator-docs/blob/main/content/en-us/tutorials/use-case-tutorials/data-storage/create-leaderboard.md —
   server-side `SetAsync` of the score into an OrderedDataStore + `GetSortedAsync(false, 10)` on a timer.

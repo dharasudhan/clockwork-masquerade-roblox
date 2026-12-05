@@ -14,7 +14,7 @@
 --             ribbon, In play / Wisp, chests; repairs only on the Results screen (role-safe,
 --             see Logic/Score). Refreshes live while open.
 --   Specials  v1.6.3 in-match Robux specials (Settings > Robux specials): cosmetic-only packs
---             flagged `inMatch`; every id is 0 until Murali creates the products, so each one
+--             flagged `inMatch`; every id is 0 until the studio owner creates the products, so each one
 --             shows "Coming soon" and never opens a purchase prompt.
 local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
@@ -374,6 +374,29 @@ function builders.Settings()
 	button("OpenSpecials", "💎 Robux specials", "Velvet", g, function()
 		Menus.open("Specials")
 	end).LayoutOrder = 9
+	-- v1.6.4: studio credit line, pinned under the buttons (the grid gives up the bottom 24 px)
+	g.Size = UDim2.new(1, 0, 1, -24)
+	local credit = Instance.new("TextLabel")
+	credit.Name = "Credits"
+	credit.BackgroundTransparency = 1
+	credit.Size = UDim2.new(1, 0, 0, 20)
+	credit.Position = UDim2.new(0, 0, 1, -20)
+	credit.Font = Enum.Font.GothamMedium
+	credit.TextColor3 = rgb("Cream")
+	credit.TextTransparency = 0.1
+	credit.TextScaled = true
+	credit.Text = Menus.creditLine()
+	credit.ZIndex = 12
+	credit.Parent = content
+	local cap = Instance.new("UITextSizeConstraint")
+	cap.MinTextSize = 10
+	cap.MaxTextSize = 14
+	cap.Parent = credit
+end
+
+-- v1.6.4: the in-experience credit (Settings panel, bottom line)
+function Menus.creditLine(): string
+	return string.format("© 2026 Ottran Studios  ·  %s", tostring(Match.Version))
 end
 
 -- v1.6.1 mid-match scoreboard (workspace attribute CM_Score, Logic/Score). Rows are

@@ -1,7 +1,7 @@
-# Store listing kit — The Clockwork Masquerade (DRAFT, v1.6.3, Oct 30 2026)
+# Store listing kit — The Clockwork Masquerade (DRAFT, v1.6.4, Dec 5 2026)
 
-Everything here is a draft for Murali. Nothing has been entered on Roblox. The experience stays **Private** until
-Murali explicitly approves going public (Gate 6). Build on the private place: **v1.6.3, place version 23**.
+Everything here is a draft for the studio owner. Nothing has been entered on Roblox. The experience stays **Private** until
+the studio owner explicitly approves going public (Gate 6). Build on the private place: **v1.6.4, place version 25**.
 
 ## Game name (v1.6)
 Since v1.5.1 the game is set in **Sterling Castle** (not Sterling Manor): the title board reads "Mystery at Sterling
@@ -17,7 +17,7 @@ The full "The Clockwork Masquerade: Mystery at Sterling Castle" is 52 characters
 "The" is dropped. Discovery tiles show roughly the first 30 characters ("Clockwork Masquerade: Mystery…"), which still
 reads well.
 
-## Description (981/1000 characters) — paste exactly
+## Description (979/1000 characters) — paste exactly
 
 ```
 Someone at the masquerade is not who they seem!
@@ -37,7 +37,7 @@ Up to 10 players; bots fill empty seats. Phone, tablet, PC and console.
 
 A family-friendly mystery: no blood, no jump scares.
 
-Made by Ottran Studios.
+© 2026 Ottran Studios
 ```
 
 Accuracy notes (why each line is true today):
@@ -45,9 +45,10 @@ Accuracy notes (why each line is true today):
   balconies (56 map rooms in all), Grotto Baths new in v1.6.2.
 - "9 gadgets": Config/Items (dry cell, glow stick, smoke pellet, spring boots, clockwork decoy, tripwire bell, pocket
   watch, copper wire, brass wrench).
+- "© 2026 Ottran Studios": the copyright line (v1.6.4); the same line sits at the bottom of the in-game Settings panel.
 - "Hall of Fame": lobby board, top 10 all-time match wins (v1.6.1).
 - "Optional Robux items are cosmetic only": every pass/product grants cosmetics or Gear Tokens (tokens only buy
-  cosmetics); none exists on Roblox yet (all ids 0 = "Coming soon"). If Murali never creates any, this line can stay
+  cosmetics); none exists on Roblox yet (all ids 0 = "Coming soon"). If the studio owner never creates any, this line can stay
   (it promises nothing) or be removed.
 - "Up to 10 players": **set Max Players to 10 first** (the place is still 8; see the checklist). Bots fill to 6.
 - Badges are not mentioned on purpose: none exists on Roblox yet. Add "and badges" to the quests line once they do.
@@ -58,7 +59,7 @@ Accuracy notes (why each line is true today):
 - Max players: **10** (place currently **8**).
 
 ## Icon — upload `v1.6/icon_512.png` (1024 master: `v1.6/icon_1024.png`)
-Murali's v1.6 icon: brass clockwork masquerade mask with a teal eye, hooded Phantom with amber eyes, castle clock tower
+The studio's v1.6 icon: brass clockwork masquerade mask with a teal eye, hooded Phantom with amber eyes, castle clock tower
 at night, no text. Use `v1.6/icon_512.png` in Creator Hub (Roblox asks for 512×512); keep `icon_1024.png` as the master.
 The old v1.0 concept `icon_512.png` in this folder is superseded.
 
@@ -69,17 +70,16 @@ The old v1.0 concept `icon_512.png` in this folder is superseded.
    the Royal Library; the Evidence Board vote; the Grotto Baths; the Hall of Fame board.
 Roblox requires thumbnails to represent the actual experience — don't ship generated art alone.
 
-## Content maturity questionnaire — notes (Murali answers it himself)
+## Content maturity questionnaire — notes (the studio owner answers it)
 - Violence: **mild / cartoon** — Phantoms "tag" guests (no weapons, no damage, no blood); tagged guests turn into
   glowing wisps.
 - Blood / gore: **none**. Fear: **mild suspense** (dark rooms at night, lantern light, a 2 s clock-strike blackout at
   dawn); no jump scares, no ghosts.
 - **New in v1.6: Grotto Baths** — a shallow indoor wading pool (decor only: nobody swims, drowns or changes clothes;
   avatars just walk through ankle-deep water). Nothing romantic or suggestive; no swimwear is applied to avatars.
-- Alcohol: the B1 **Wine Cellar** (barrels and wine racks, set dressing, nothing consumed) is the only reference. v1.6
-  renamed the new emote from "Crystal Toast 🥂" to "Teacup Toast ☕" so no purchasable item shows alcohol. If the
-  questionnaire's alcohol question would raise the label, rename the room to "Pantry Cellar" (one line in
-  `Config/Manor.luau`) before answering.
+- Alcohol: **none** (v1.6.4). The B1 cellar is the **Pantry Cellar** (supply crates, flour sacks, shelves of preserve
+  jars); the old wine racks and bottles are gone. The emote is "Teacup Toast ☕" (a teacup, since v1.6). A spec, the
+  engine smoke and the cloud boot check fail the build if an alcohol term or prop comes back.
 - Gambling / paid random items: **none** (chests are free in-match loot; no loot boxes for Robux).
 - Social: Roblox default text chat. **Voice chat is ON** on the experience — recommended OFF for a family audience.
 - User creation / UGC: none. Purchases: optional cosmetic passes/products (after Gate 4).

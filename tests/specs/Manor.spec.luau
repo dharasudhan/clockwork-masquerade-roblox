@@ -109,7 +109,7 @@ return function(t)
 			end
 			local hi = maxMin(ML.route(Manor, pt("ballroom"), pt("observatory")))
 			expect(hi > 60).to.equal(true)
-			local _, lo = maxMin(ML.route(Manor, pt("ballroom"), pt("wineCellar")))
+			local _, lo = maxMin(ML.route(Manor, pt("ballroom"), pt("pantryCellar")))
 			expect(lo < -10).to.equal(true)
 			expect(ML.route(Manor, pt("lookout"), pt("laundry"))).to.be.ok()
 		end)

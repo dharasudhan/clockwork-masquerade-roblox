@@ -1,9 +1,9 @@
-# Release checklist for Murali — The Clockwork Masquerade v1.6.3 (Oct 30 2026)
+# Release checklist (studio owner) — The Clockwork Masquerade v1.6.4 (Dec 5 2026)
 
-State today: build **v1.6.3** published privately to place `80777289760756` (universe `10773325724`) as
-**place version 23** (Published; 21–22 were Saved test uploads). Experience visibility read back via Open Cloud
-v2: **PRIVATE**. Experience still named "GhostMansionTest", voice chat ON, server size 8. Code: private GitHub
-`dharasudhan/clockwork-masquerade-roblox`. Hark does none of the steps below without your explicit yes; the ones
+State today: build **v1.6.4** published privately to place `80777289760756` (universe `10773325724`) as
+**place version 25** (Published, 5 Dec 2026; 24 was the Saved cloud-test upload). Experience visibility read back via Open Cloud
+v2: **PRIVATE**. Experience still named "GhostMansionTest", voice chat ON, server size 8, age label 13+ (read 5 Dec). Code: private GitHub
+`clockwork-masquerade-roblox`. Hark does none of the steps below without your explicit yes; the ones
 marked **[you]** are done by you in Creator Hub / Studio.
 
 ## 1. Play it on a real phone first (Gate 3)
@@ -28,7 +28,7 @@ marked **[you]** are done by you in Creator Hub / Studio.
 - [ ] [you] Upload the v1.6 icon **`store/v1.6/icon_512.png`** (master `store/v1.6/icon_1024.png`; the old v1.0
       `store/icon_512.png` is superseded) and thumbnails — add **real in-game captures**; generated art alone can be
       flagged as misleading.
-- [ ] [you] Paste the title + description from `listing.md` (description 981/1000 characters).
+- [ ] [you] Paste the title + description from `listing.md` (description 979/1000 characters, ends "© 2026 Ottran Studios").
 - [ ] [you] Enable **Studio Access to API Services** (only needed to test saves in Studio).
 - [ ] [you] Turn **Collaborative Editing / Team Create off** or close Studio when Hark publishes (otherwise HTTP 409).
 
@@ -36,7 +36,8 @@ marked **[you]** are done by you in Creator Hub / Studio.
 - [ ] [you] Creator Hub → Audience → **Maturity & Compliance questionnaire**. Use the notes in `listing.md`
       (cartoon tagging, no blood, mild suspense, no gambling, optional cosmetic purchases). Current label read via
       Open Cloud: **13+** — likely to drop once the questionnaire is done and voice is off.
-- [ ] Consider renaming the "Wine Cellar" room to "Pantry Cellar" if the alcohol question would raise the label.
+- [x] v1.6.4: the "Wine Cellar" is now the **Pantry Cellar** (crates, flour sacks, preserve-jar shelves). No alcohol is
+      depicted or named anywhere in the game, so answer the alcohol question **No**.
 - [ ] v1.6 new content to declare truthfully: the **Grotto Baths** indoor wading pool (decor water, no swimming,
       no swimwear, nothing suggestive); the Hall of Fame shows Roblox display names (top 10). The new emote is
       "Teacup Toast" (was a champagne toast; changed so no purchasable item shows alcohol).
@@ -45,7 +46,7 @@ marked **[you]** are done by you in Creator Hub / Studio.
 Badges may cost Robux to create beyond the free daily allowance; passes and products need prices. **Hark never
 creates or prices these.**
 - [ ] [you] Create the 9 badges (names/descriptions in `game/src/shared/Config/Progression.luau` → `Badges`):
-      Welcome to Sterling Manor (suggest "Welcome to Sterling Castle"), First Dawn, Masked Menace, Chief Engineer,
+      **Welcome to Sterling Castle** (renamed in v1.6.4), First Dawn, Masked Menace, Chief Engineer,
       Overdrive Master, Detective, Key Keeper, Archivist, Regular Guest. **No new badges in v1.6.**
 - [ ] [you] Create the **4 game passes + 13 developer products** from `price-list.md` (prices are DRAFT — set your
       own). New in v1.6.3: Phantom Regent Mask (99), Midnight Lantern (79), Phantom Shimmer Trail (99), Masquerade
@@ -63,8 +64,20 @@ creates or prices these.**
 
 ## 6. Going public (Gate 5 + Gate 6) — final explicit approval
 - [ ] All of 1–5 done; real-device test OK; CREDITS.md complete.
-- [ ] Hark republishes the final build privately and re-runs: unit specs, boot check, bot match, audio check
-      (v1.6.3 run: 141/141, boot OK, bot match OK, audio 26/26; balance 48 % guest wins over 44 bot matches).
+- [x] Hark republishes the final build privately and re-runs: unit specs, boot check, bot match, audio check
+      (v1.6.4 run 5 Dec: local 155/155 + place 56/56 + engine smoke OK; cloud 156/156, boot OK, bot match OK,
+      audio 26/26; balance 40 % guest wins over 30 bot matches; private place version 25). Re-run after any id paste.
 - [ ] **You** say explicitly: "Make The Clockwork Masquerade public." Then **you** set Visibility → Public in
       Creator Hub (Hark never sets an experience public).
 - [ ] After launch: watch Analytics (retention D1, session length, errors) and tell Hark what to tune.
+
+## 7. Pre-launch code items (approved 5 Dec 2026) — done in v1.6.4
+- [x] 6. Wine Cellar → **Pantry Cellar** everywhere (config, decor, tests, docs). Alcohol sweep: no wine/beer/champagne/bar
+      props or strings left (guarded by `tests/specs/V164.spec.luau`, the engine smoke and the cloud boot check).
+- [x] 7. **"© 2026 Ottran Studios"** at the end of the store description (979/1000) and in-experience: Settings panel,
+      bottom line "© 2026 Ottran Studios · v1.6.4" (shots in `../shots/v1.6.4/`).
+- [x] 8. Welcome badge renamed **"Welcome to Sterling Castle"** ("Play your first masquerade at Sterling Castle"), id still 0.
+      CREDITS title now says Sterling Castle.
+- [x] 9. Personal name removed from CREDITS, README, UPGRADE-NOTES, code comments and this store kit; credit is "Ottran Studios".
+- [ ] Trademark: no registered "CLOCKWORK MASQUERADE" mark in EUIPO / USPTO / WIPO (report: studio legal folder,
+      `tm_search_2026-12-05.md`). **[you]** Before going public, check TMview + BOIP by hand (TMview would not load for Hark).

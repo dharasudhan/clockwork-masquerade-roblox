@@ -229,7 +229,14 @@ for _, c in ScatterL.candidates(Manor, LayoutR) do
 end
 assert(grottoSpots > 0, "grotto has no scatter spot")
 assert(type(require(SharedR.Logic.Score).encode) == "function", "Score logic")
+-- v1.6.4: Pantry Cellar dressed in the real engine; no alcohol props anywhere in the map
+local pantryDecor = workspace:FindFirstChild("Decor_pantryCellar", true)
+assert(pantryDecor and pantryDecor:FindFirstChild("PantryShelf", true) and pantryDecor:FindFirstChild("Crate"), "pantry cellar decor")
+for _, d in workspace:GetDescendants() do
+	local n = string.lower(d.Name)
+	assert(not (string.find(n, "wine", 1, true) or string.find(n, "bottle", 1, true)), "alcohol prop: " .. d:GetFullName())
+end
 local ver = workspace:GetAttribute("CM_Version")
 assert(type(ver) == "string" and string.find(ver, "v1.6", 1, true) == 1, "version " .. tostring(ver))
-print(string.format("BOOT OK: " .. tostring(ver) .. ", fame board + gatehouse + grotto pool OK (" .. grottoSpots .. " grotto scatter spots), shroud R15+R6 on/off OK, " .. spots .. " scatter spots safe, streaming %s, phase %s (%.0f s left), %d map parts, %d boxes z-fight free, preset %s", tostring(workspace.StreamingEnabled), phase, left, parts, #boxes, tostring(Lighting:GetAttribute("Preset"))))
+print(string.format("BOOT OK: " .. tostring(ver) .. ", pantry cellar OK, fame board + gatehouse + grotto pool OK (" .. grottoSpots .. " grotto scatter spots), shroud R15+R6 on/off OK, " .. spots .. " scatter spots safe, streaming %s, phase %s (%.0f s left), %d map parts, %d boxes z-fight free, preset %s", tostring(workspace.StreamingEnabled), phase, left, parts, #boxes, tostring(Lighting:GetAttribute("Preset"))))
 return phase, parts

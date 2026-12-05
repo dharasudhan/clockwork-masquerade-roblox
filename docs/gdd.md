@@ -1,6 +1,6 @@
 # The Clockwork Masquerade: Mystery at Sterling Manor — GDD v0.1 (MVP)
 
-Gate 1 approved by Murali Oct 28 2026 ("do this" on the 3-night MVP cut). Original concept by Murali.
+Gate 1 approved by the studio owner Oct 28 2026 ("do this" on the 3-night MVP cut). Original concept by the studio owner.
 Separate Roblox experience (not a Ghost Mansion mode). Secular 1920s inventor / steampunk-neon theme. Family-safe.
 
 ## Pitch

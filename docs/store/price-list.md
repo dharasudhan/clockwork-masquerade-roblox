@@ -1,6 +1,6 @@
 # Robux price list — **ALL DRAFT** (v1.6.3, Oct 30 2026)
 
-Nothing below exists on Roblox. Creating passes/products and setting prices is **Gate 4** and needs Murali's
+Nothing below exists on Roblox. Creating passes/products and setting prices is **Gate 4** and needs the studio's
 explicit yes; Hark never creates, activates or prices them. Every id in `game/src/shared/Config/Monetization.luau`
 is `0` (the shop shows "Coming soon" and never opens a purchase prompt). Cosmetic only — nothing gives power
 (Gear Tokens only buy cosmetics). Source of truth: `Config/Monetization.luau` (this table mirrors it).
@@ -42,5 +42,5 @@ keep impulse buys cheap; the token pouch saves roughly 5–6 matches of play, a 
 path: every non-Robux cosmetic is earnable by tokens, levels, the 7-day streak or the free season track.
 
 ## Badges — 9 (ids 0; creating badges can cost Robux beyond the free daily allowance = Gate 4)
-Welcome to Sterling Manor (suggest renaming to **Welcome to Sterling Castle** when you create it), First Dawn, Masked
+**Welcome to Sterling Castle** (renamed in v1.6.4), First Dawn, Masked
 Menace, Chief Engineer, Overdrive Master, Detective, Key Keeper, Archivist, Regular Guest. No new badges in v1.6.

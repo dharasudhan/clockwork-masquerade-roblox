@@ -41,6 +41,7 @@ local goalDot: Frame = nil :: any
 local bellDot: Frame = nil :: any
 local floorLabel: TextLabel = nil :: any
 local needle: Frame = nil :: any
+local ringIcon: TextLabel = nil :: any
 local compassText: TextLabel = nil :: any
 local compassSub: TextLabel = nil :: any
 local breakerSpecs = ManorLayout.breakers(Manor)
@@ -127,6 +128,17 @@ function Minimap.build(mapFrame: Frame, compassFrame: Frame)
 	local rc = Instance.new("UICorner")
 	rc.CornerRadius = UDim.new(0.5, 0)
 	rc.Parent = ring
+	ringIcon = Instance.new("TextLabel")
+	ringIcon.Name = "Icon"
+	ringIcon.BackgroundTransparency = 1
+	ringIcon.Size = UDim2.fromScale(0.8, 0.8)
+	ringIcon.Position = UDim2.fromScale(0.1, 0.1)
+	ringIcon.TextScaled = true
+	ringIcon.Font = Enum.Font.GothamBold
+	ringIcon.TextColor3 = rgb("Amber")
+	ringIcon.Text = ""
+	ringIcon.Visible = false
+	ringIcon.Parent = ring
 	needle = Instance.new("Frame")
 	needle.Name = "Needle"
 	needle.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -166,16 +178,41 @@ local function myRoot(): BasePart?
 	return c and c:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 
-local function closest(pos: Vector3, list)
+-- v1.6.5: Roblox's own scale is 1 stud = 0.28 m (Creator docs, units). The pill showed raw
+-- studs as "m" (292 "m" inside a castle).
+Minimap.MetresPerStud = 0.28
+function Minimap.metres(studs: number): number
+	return math.max(1, math.floor(studs * Minimap.MetresPerStud + 0.5))
+end
+
+-- v1.6.5: pick by WALKING distance (the room route, stairs included), not straight-line
+-- distance with a vertical penalty: a target straight above/below through the floor no longer
+-- wins over one down the corridor. Hysteresis: keep the current target unless another one is
+-- clearly (15%+) nearer, so the pointer stops flipping between floors as you walk.
+local lastPick: any = nil
+function Minimap.closest(pos: Vector3, list)
+	local from = { x = pos.X, y = pos.Y, z = pos.Z }
 	local best, bd = nil, math.huge
+	local keepD = nil
 	for _, t in list do
-		local d = (Vector3.new(t.x, t.y, t.z) - pos).Magnitude + math.abs(t.y - pos.Y) * 2
+		local d = ManorLayout.routeLength(Manor, from, t)
+		if d == nil then
+			d = (Vector3.new(t.x, t.y, t.z) - pos).Magnitude + math.abs(t.y - pos.Y) * 2
+		end
+		if lastPick and lastPick.label == t.label and math.abs(lastPick.x - t.x) < 0.5 and math.abs(lastPick.z - t.z) < 0.5 and math.abs(lastPick.y - t.y) < 0.5 then
+			keepD = d
+		end
 		if d < bd then
 			best, bd = t, d
 		end
 	end
+	if keepD and best and keepD <= bd * 1.15 then
+		return lastPick
+	end
+	lastPick = best
 	return best
 end
+local closest = Minimap.closest
 
 -- What the compass points at (pure-ish: reads the replicated world).
 function Minimap.objective(who: string?, phase: string, pos: Vector3)
@@ -375,8 +412,20 @@ function Minimap.update(who: string?, phase: string)
 	end
 	goalDot.Visible = false
 	if not goal then
-		compassText.Text = if phase == "Night" and who == "Guest" then "GRID OK" else ""
-		compassSub.Text = if phase == "Night" and who == "Guest" then "STAY TOGETHER" else ""
+		-- v1.6.5: every role gets a status line (Wisps/Phantoms had a blank pill), and the ring
+		-- shows an icon instead of an empty dark circle when there is no needle
+		local t, sub, icon = "", "", ""
+		if phase == "Night" and who == "Guest" then
+			t, sub, icon = "GRID OK", "STAY TOGETHER", "⚡"
+		elseif who == "Wisp" or who == "Bubble" then
+			t, sub, icon = "ELECTRO-WISP", "FLICKER LIGHTS - SLICK FLOORS", "✨"
+		elseif who == "Phantom" and phase == "Night" then
+			t, sub, icon = "HUNT", "FIND THE GUESTS", "👻"
+		end
+		compassText.Text = t
+		compassSub.Text = sub
+		ringIcon.Text = icon
+		ringIcon.Visible = icon ~= ""
 		needle.Visible = false
 		return
 	end
@@ -403,9 +452,10 @@ function Minimap.update(who: string?, phase: string)
 	local b = dx * -fz + dz * fx -- along right
 	needle.Rotation = math.deg(math.atan2(b, a))
 	needle.Visible = true
+	ringIcon.Visible = false
 	local hint = if gl > level then " - GO UP" elseif gl < level then " - GO DOWN" else ""
 	compassText.Text = goal.label
-	compassSub.Text = string.format("%d m%s", math.floor(routeLen), hint)
+	compassSub.Text = string.format("%d m%s", Minimap.metres(routeLen), hint)
 end
 
 function Minimap.state()

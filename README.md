@@ -56,7 +56,7 @@ StreamingTargetRadius to 160. Watch MicroProfiler + Developer Console (Memory â†
 
 Roblox target: universe `10773325724`, root place `80777289760756` (Ottran Studios' private experience, formerly
 "GhostMansionTest", repurposed). **Private. No Robux products.** Never touch universe `10773325904` (Ghost Mansion) â€”
-`scripts/luau_exec.py` refuses it. Build label: workspace attribute `CM_Version` (now `v1.6.4`).
+`scripts/luau_exec.py` refuses it. Build label: workspace attribute `CM_Version` (now `v1.6.5`).
 
 ## M1.1 rules and numbers (all in `src/shared/Config/*`, data-driven)
 

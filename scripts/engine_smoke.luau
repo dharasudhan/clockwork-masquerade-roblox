@@ -2090,9 +2090,11 @@ step("client HUD builds and lays out on 780x360, 891x411, 2340x1080, 1024x768, d
 	Hud.build(playerGui)
 	local el = Hud.elements()
 	for _, vp in HudLayout.TestViewports do
-		local L = Hud.applyLayout(vp.w, vp.h, vp.touch, vp.console)
+		-- v1.6.5: with Roblox's chat window where it sits (top-left), the left column starts below it
+		local chat = HudLayout.chatEstimate(vp.w, vp.h, vp.touch, vp.console)
+		local L = Hud.applyLayout(vp.w, vp.h, vp.touch, vp.console, chat)
 		-- read the rects back off the built instances
-		local read = { el = {}, modal = L.modal, touch = vp.touch, console = vp.console, group = L.group }
+		local read = { el = {}, modal = L.modal, touch = vp.touch, console = vp.console, group = L.group, chat = chat }
 		for name in L.el do
 			local o = el[name]
 			assert(o, "missing HUD element " .. name)
@@ -2100,6 +2102,12 @@ step("client HUD builds and lays out on 780x360, 891x411, 2340x1080, 1024x768, d
 		end
 		local problems = HudLayout.validate(read, vp.w, vp.h)
 		assert(#problems == 0, vp.name .. ": " .. table.concat(problems, "; "))
+		if chat then
+			local cb = chat.y + chat.h
+			for _, n in { "RoleChip", "SettingsMini", "FloorBadge", "Inventory", "InfoButton", "MenuShop", "MenuClass", "MenuQuests", "MenuSettings" } do
+				assert(read.el[n].y >= cb, vp.name .. ": " .. n .. " not below the chat window")
+			end
+		end
 		local t = read.el.Timer
 		local safe = HudLayout.safeRect(vp.w, vp.h, vp.console)
 		assert(math.abs(t.x + t.w / 2 - vp.w / 2) <= 1 and (vp.h > vp.w or t.y <= safe.y + 6), vp.name .. " timer not top centre")
@@ -2173,7 +2181,7 @@ step("client HUD states: lobby menu, guest day/night (hotbar, gadget), floor bad
 	assert(el.Inventory[State.selected].SelOutline.Enabled, "selected chip not outlined")
 	assert(el.Inventory.DryCell.Slot.Text == "1" and el.Inventory.BrassWrench.Slot.Text == "3", "hotbar slot numbers (keyboard)")
 	assert(Hud.slotItem(2) == "SmokePellet", "slot 2")
-	assert(el.Inventory.Tip.Visible and string.find(el.Inventory.Tip.Text, Items.Defs[State.selected].kid, 1, true), "item tip")
+	assert(el.Inventory.TipHolder.Tip.Visible and string.find(el.Inventory.TipHolder.Tip.Text, Items.Defs[State.selected].kid, 1, true), "item tip")
 	assert(not table.find(Hud.usableItems("Night", localPlayer:GetAttributes()), "BrassWrench"), "passive wrench is usable")
 	assert(el.Button1.Glyph.Visible and el.Button1.Glyph.Text.Text == "F", "keyboard glyph F on LAMP")
 	Input.setDevice("gamepad")

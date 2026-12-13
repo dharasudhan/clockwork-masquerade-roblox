@@ -1,3 +1,42 @@
+# Clockwork Masquerade — v1.6.5 (Dec 13, 2026): phone HUD + lighting fixes from the studio's playtest
+
+Approved by Ottran Studios on 13 Dec 2026 (ten real phone-landscape screenshots, 2000x960).
+1. **Chat over SHOP.** "👋 Say hi to everyone playing now!" is not ours: it is Roblox's TextChatService chat window
+   (top-left, under the topbar), drawn over our left column. Landscape HUDs now start the left column (role chip, gear,
+   floor badge, hotbar, ?, guide, SHOP/CLASS/QUESTS/SETTINGS) below the chat window. Runtime reads
+   `ChatWindowConfiguration.AbsolutePosition/AbsoluteSize` (union with `ChatInputBarConfiguration`) and takes the larger of
+   that and `HudLayout.chatEstimate` (0.3 w capped 360 px; 0.24 h on touch, 0.3 h otherwise); relayouts when it changes;
+   nothing reserved when chat is disabled. Touch landscape sets `ChatWindowConfiguration.HeightScale = 0.6` (range 0.5-1.5).
+   `HudLayout.validate` now flags any left-column element under the chat window. Portrait is unchanged.
+2. **Empty box top-left** was our hotbar panel (fixed 216x62 with no chips). It now hides when nothing is carried and
+   shrinks to its chips (up to 3 per row, 30 px rows, 22 px with 3 rows). The item tip was a grid cell of the hotbar's
+   UIGridLayout (so it sat on the first chip in tiny text); it now lives outside the grid, to the right of the panel, on a
+   dark backing at 26 px.
+3. **Lighting.** Day: Brightness 1.6→1.1, Exposure +0.1→-0.3, ambients lower, chandeliers 1.8→1.2 (range 30→26), haze
+   1.5→1.0. Lobby: Brightness 2.2→1.8, Exposure 0→-0.15, chandeliers 1.6→1.3. Night: room light 150,70,255 @0.9 →
+   140,96,230 @0.75, ambients slightly lower (still violet). Presets are global, so every floor gets them. Wall/frame
+   colours were left alone (Oak 160,116,70 and Brass are mid-tones; the glare came from the lights).
+4. **Breaker label** hangs on its own attachment 2.2 studs in front of the cabinet and above it (it was between the two
+   pipes, which cut it up); the "Look for clues" prompt UIOffset 60→90 px so both read.
+5. **Door signs** are wayfinding signs (each face names the room the door leads to); the title now reads "TO COAL STORE"
+   etc., so the Grotto Baths archway no longer looks like it names the wrong room. Orientation was already correct.
+6. **Objective pointer.** Distances were raw studs labelled "m"; now metres at Roblox's 1 stud = 0.28 m. Target picked by
+   walking route length (stairs included) instead of straight line + vertical penalty, with 15 % hysteresis, so it stops
+   flipping GO UP / GO DOWN as you walk.
+7. **Status pill** never shows blank: Wisps get "ELECTRO-WISP / FLICKER LIGHTS - SLICK FLOORS", night Phantoms with no
+   target "HUNT / FIND THE GUESTS", guests "GRID OK / STAY TOGETHER"; the ring shows an icon when there is no needle; the
+   pill hides when there is no text.
+8. Lantern bar gap above the key/glyph badges (`HudLayout.glyphGap`); bar text (GRID REBOOT, LANTERN) has a full dark stroke.
+9. Billiard Room: walnut plank floor + burgundy rug (was Forest felt-green carpet); the table lamp hangs on two brass rods
+   with a walnut shade (was a bare emerald glass slab floating at head height).
+10. Day with no usable day item shows no action buttons: by design (LAMP and the NO ITEM placeholder are night-only;
+    a day item or class gadget brings its button).
+11. Tests: local 167/167 specs (new `tests/specs/V165.spec.luau`), syntax 117 files, place verify, engine smoke 0 failures
+    (HUD check now runs with the chat window and asserts the left column is below it); cloud 168/168, boot OK (v1.6.5).
+    Published privately as place version 27; universe read back PRIVATE. Phone mock-up (not in-engine) in shots/v1.6.5/.
+
+---
+
 # Clockwork Masquerade — v1.6.4 (Dec 5, 2026): pre-launch fixes
 
 Approved by Ottran Studios on 5 Dec 2026. No gameplay values changed.

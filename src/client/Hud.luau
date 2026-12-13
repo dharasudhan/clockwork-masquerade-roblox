@@ -10,6 +10,7 @@
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
+local TextChatService = game:GetService("TextChatService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local HudLayout = require(Shared.Logic.HudLayout)
@@ -95,7 +96,10 @@ local function bar(name: string, color: string, fillColor: string): Frame
 	corner(fill, 8)
 	local t = label("Text", f)
 	t.ZIndex = 2
-	t.TextStrokeTransparency = 0.5
+	-- v1.6.5: full dark stroke so the text reads over the bright fill too
+	t.TextColor3 = rgb("Cream")
+	t.TextStrokeColor3 = rgb("Coal")
+	t.TextStrokeTransparency = 0
 	return f
 end
 
@@ -167,6 +171,15 @@ function Hud.build(playerGui: Instance)
 	gui.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = playerGui
+	-- v1.6.5: a shorter chat window on touch landscape (HeightScale range 0.5-1.5), so the left
+	-- HUD column below it keeps its room (HudLayout.chatEstimate assumes 0.24 h)
+	pcall(function()
+		local cam = workspace.CurrentCamera
+		local v = cam and cam.ViewportSize
+		if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled and v and v.X > v.Y then
+			TextChatService.ChatWindowConfiguration.HeightScale = 0.6
+		end
+	end)
 
 	el.Timer = panel("Timer", "WalnutDark", 0.1)
 	stroke(el.Timer, rgb("Brass"), 2)
@@ -241,10 +254,22 @@ function Hud.build(playerGui: Instance)
 			end
 		end)
 	end
-	local tip = label("Tip", el.Inventory, "")
+	-- v1.6.5: the tip is NOT laid out by the hotbar's UIGridLayout any more (it was being placed
+	-- as a grid cell, over the first chip): it lives in a layout-free holder inside the panel
+	local tipHolder = Instance.new("Folder")
+	tipHolder.Name = "TipHolder"
+	tipHolder.Parent = el.Inventory
+	local tip = label("Tip", tipHolder, "")
 	tip.Name = "Tip"
-	tip.Size = UDim2.new(1.7, 0, 0.26, 0)
-	tip.Position = UDim2.fromScale(0, 1.02)
+	-- v1.6.5: the tip sits to the RIGHT of the (content-sized) hotbar on its own dark backing,
+	-- sized in Hud.fitInventory (it was a tiny line under the panel, over the chips)
+	tip.BackgroundColor3 = rgb("Coal")
+	tip.BackgroundTransparency = 0.25
+	corner(tip, 6)
+	local tpad = Instance.new("UIPadding")
+	tpad.PaddingLeft = UDim.new(0, 6)
+	tpad.PaddingRight = UDim.new(0, 6)
+	tpad.Parent = tip
 	tip.TextXAlignment = Enum.TextXAlignment.Left
 	tip.TextColor3 = rgb("Cream2")
 	tip.TextStrokeTransparency = 0.4
@@ -438,8 +463,8 @@ function Hud.setConsole(on: boolean?)
 end
 
 -- Positions every element for a w x h GUI area.
-function Hud.applyLayout(w: number, h: number, touch: boolean, console: boolean?)
-	local L = HudLayout.compute(w, h, touch, console)
+function Hud.applyLayout(w: number, h: number, touch: boolean, console: boolean?, chat: any?)
+	local L = HudLayout.compute(w, h, touch, console, chat)
 	layout = L
 	for name, r in L.el do
 		local o = el[name]
@@ -457,6 +482,75 @@ function Hud.applyLayout(w: number, h: number, touch: boolean, console: boolean?
 		end
 	end
 	return L
+end
+
+-- v1.6.5: where Roblox's chat window is, in our GUI's coordinates (nil when chat is off or this
+-- is portrait). Takes the larger of the reported bounds (window + input bar) and the estimate,
+-- so an unreported/half-loaded chat never lets the column slide under it.
+function Hud.chatRect(w: number, h: number, touch: boolean, console: boolean?)
+	local est = HudLayout.chatEstimate(w, h, touch, console)
+	if not est then
+		return nil
+	end
+	local ok, on, real = pcall(function()
+		if TextChatService.ChatVersion ~= Enum.ChatVersion.TextChatService then
+			return false, nil
+		end
+		local cfg = TextChatService.ChatWindowConfiguration
+		if not cfg.Enabled then
+			return false, nil
+		end
+		local p, sz = cfg.AbsolutePosition, cfg.AbsoluteSize
+		if sz.X <= 0 or sz.Y <= 0 then
+			return true, nil
+		end
+		local off = gui and gui.AbsolutePosition or Vector2.zero
+		local r = { x = p.X - off.X, y = p.Y - off.Y, w = sz.X, h = sz.Y }
+		local bar = TextChatService.ChatInputBarConfiguration
+		local bp, bs = bar.AbsolutePosition, bar.AbsoluteSize
+		if bar.Enabled and bs.X > 0 and bs.Y > 0 and bp.Y - off.Y < h * 0.5 then
+			local x1, y1 = math.max(r.x + r.w, bp.X - off.X + bs.X), math.max(r.y + r.h, bp.Y - off.Y + bs.Y)
+			r.x, r.y = math.min(r.x, bp.X - off.X), math.min(r.y, bp.Y - off.Y)
+			r.w, r.h = x1 - r.x, y1 - r.y
+		end
+		return true, r
+	end)
+	if ok and on == false then
+		return nil
+	end
+	if ok and real and real.y < h * 0.5 then
+		local bottom = math.max(est.y + est.h, real.y + real.h)
+		return { x = math.min(est.x, real.x), y = est.y, w = math.max(est.w, real.x + real.w), h = bottom - est.y }
+	end
+	return est
+end
+
+-- v1.6.5: the hotbar shrinks to the chips it holds (hidden when empty): up to 3 per row, rows
+-- 30 px (22 px with 3 rows) at scale 1, inside the layout's max rect; the tip goes to its right.
+function Hud.fitInventory(count: number)
+	local inv = el.Inventory
+	local L = layout
+	local r = L and L.el and L.el.Inventory
+	if not inv or not r then
+		return
+	end
+	local s = r.w / 216
+	local cols = math.clamp(count, 1, 3)
+	local rows = math.max(1, math.ceil(count / 3))
+	local cellW = math.floor(72 * s)
+	local cellH = math.floor(math.min(30 * s, r.h / rows))
+	local grid = inv:FindFirstChildOfClass("UIGridLayout")
+	if grid then
+		grid.CellSize = UDim2.fromOffset(cellW - 2, cellH - 2)
+	end
+	local pw, ph = cols * cellW, rows * cellH
+	inv.Size = UDim2.fromOffset(pw, ph)
+	local tip = inv:FindFirstChild("Tip", true)
+	if tip then
+		tip.Position = UDim2.fromOffset(pw + 6, 0)
+		tip.Size = UDim2.fromOffset(math.floor(210 * s), math.max(cellH, math.floor(26 * s)))
+	end
+	return pw, ph
 end
 
 local function viewport(): (number, number)
@@ -656,10 +750,11 @@ function Hud.update()
 	end)
 	touch = okTouch and touch == true
 	local console = isConsole()
-	local key = string.format("%dx%d%s%s", w, h, tostring(touch), tostring(console))
+	local chat = Hud.chatRect(w, h, touch, console)
+	local key = string.format("%dx%d%s%s%s", w, h, tostring(touch), tostring(console), if chat then string.format("%d,%d", chat.w, chat.h) else "-")
 	if key ~= lastLayoutKey then
 		lastLayoutKey = key
-		Hud.applyLayout(w, h, touch, console)
+		Hud.applyLayout(w, h, touch, console, chat)
 	end
 	local phase = State.phase()
 	local who = State.who()
@@ -721,20 +816,29 @@ function Hud.update()
 	State.selected = Hud.resolveSelected(phase, attrs, State.selected)
 	slotItems = Hud.slots(attrs)
 	local glyphMode = Input.device() ~= "touch"
+	local held = 0
 	for _, id in Items.Order do
 		local chip = el.Inventory[id]
 		local n = attrs[id] or 0
 		chip.Visible = n > 0
+		if n > 0 then
+			held += 1
+		end
 		chip.Label.Text = Items.Defs[id].short .. (if n > 1 then " " .. n else "")
 		chip.SelOutline.Enabled = State.selected == id or (State.selected == nil and State.picked == id)
 		local slot = table.find(slotItems, id)
 		chip.Slot.Text = if slot and glyphMode then tostring(slot) else ""
 	end
+	-- v1.6.5: no empty hotbar box: hidden with nothing carried, otherwise sized to its chips
+	el.Inventory.Visible = showItems and held > 0
+	if held > 0 then
+		Hud.fitInventory(held)
+	end
 	local tipId = State.selected or State.picked
 	local hints = attrs.Set_Hints ~= false
-	el.Inventory.Tip.Visible = showItems and hints and tipId ~= nil and (attrs[tipId] or 0) > 0
+	el.Inventory.TipHolder.Tip.Visible = el.Inventory.Visible and hints and tipId ~= nil and (attrs[tipId] or 0) > 0
 	if tipId and Items.Defs[tipId] then
-		el.Inventory.Tip.Text = (Items.Defs[tipId].icon or "") .. " " .. Items.Defs[tipId].kid
+		el.Inventory.TipHolder.Tip.Text = (Items.Defs[tipId].icon or "") .. " " .. Items.Defs[tipId].kid
 	end
 	local battery = attrs.Battery or 0
 	el.Battery.Visible = showItems and phase == "Night"
@@ -772,10 +876,12 @@ function Hud.update()
 	el.SettingsMini.Visible = not lobby
 	-- minimap + compass
 	el.Minimap.Visible = inMatchPhase
-	el.Compass.Visible = el.Minimap.Visible and who ~= nil
 	if el.Minimap.Visible then
 		Minimap.update(who, phase)
 	end
+	-- v1.6.5: no empty status pill (it showed a blank bar + empty circle for Wisps)
+	local ct = el.Compass:FindFirstChild("Text")
+	el.Compass.Visible = el.Minimap.Visible and who ~= nil and ct ~= nil and ct.Text ~= ""
 	-- role card (first seconds of a round), item card, banner, ink, results
 	modal.RoleCard.Visible = State.roleShownAt ~= nil and os.clock() - State.roleShownAt < 6 and phase == "Day"
 	local card = State.itemCard

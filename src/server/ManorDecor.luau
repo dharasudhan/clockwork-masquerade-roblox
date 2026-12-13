@@ -600,7 +600,13 @@ function Kits.billiard(f, r, b)
 	for k, c in { "Cream2", "Crimson", "Amber", "Azure", "Coal" } do
 		ball(f, "Ball", cx - 1.2 + (k % 3) * 0.6, b + 3.15, cz - 2 + k * 0.5, 0.5, c, M.SmoothPlastic)
 	end
-	local lamp = deco(f, "TableLamp", cx - 3, cx + 3, b + 9, b + 9.6, cz - 1, cz + 1, "Emerald", M.Glass)
+	-- v1.6.5: the lamp hangs from the ceiling on two brass rods, just above the table, with a dark
+	-- walnut shade (it was a bare emerald glass slab floating at head height)
+	local top = ManorLayout.topY(Manor, r)
+	local lamp = deco(f, "TableLamp", cx - 3, cx + 3, b + 7.2, b + 7.7, cz - 1, cz + 1, "WalnutDark", M.Wood)
+	for _, dx in { -2.4, 2.4 } do
+		deco(f, "LampRod", cx + dx - 0.08, cx + dx + 0.08, b + 7.7, top, cz - 0.08, cz + 0.08, "Brass", M.Metal)
+	end
 	neonLight(lamp, "Warm", 0.8, 14)
 	-- cue rack on a wall
 	wallUnit(f, r, "W", 4, function(at)

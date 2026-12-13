@@ -94,6 +94,13 @@ local function signFor(target, doorLevel: number): (string, string)
 	return target.name, string.upper(ManorLayout.levelName(Manor, doorLevel))
 end
 
+-- v1.6.5: door plates are wayfinding signs (each face names the room the door leads TO, seen
+-- from the room you stand in). Spell that out so "COAL STORE" over a Grotto Baths archway
+-- reads as a direction, not as the name of the room you are in.
+local function destTitle(name: string): string
+	return "TO " .. name
+end
+
 local function chandelier(parent: Instance, x: number, z: number, top: number, roomId: string, lights, drop: number, shadows: boolean, dayColor: Color3?)
 	local m = Instance.new("Model")
 	m.Name = "Chandelier"
@@ -163,9 +170,15 @@ local function breakerModel(parent: Instance, spec, roomTop: number)
 	sparks.Size = NumberSequence.new(0.25)
 	sparks.Enabled = false
 	sparks.Parent = att
+	-- v1.6.5: the label hangs in front of the pipes and above the cabinet (it was between the
+	-- two pipes, which cut it up, and right on top of the "Look for clues" prompt)
+	local labelAt = Instance.new("Attachment")
+	labelAt.Name = "LabelPoint"
+	labelAt.Position = Vector3.new(0, 4.9, -2.2)
+	labelAt.Parent = base
 	local label = Billboard.new("Breaker", "Label")
-	label.StudsOffset = Vector3.new(0, 4.4, 0)
-	label.Parent = base
+	label.StudsOffset = Vector3.new(0, 0, 0)
+	label.Parent = labelAt
 	local text = Instance.new("TextLabel")
 	text.Name = "Text"
 	text.Size = UDim2.fromScale(1, 1)
@@ -717,8 +730,8 @@ function ManorBuilder.build()
 			local faceToB = if b.axis == "x" then (if aLow then Enum.NormalId.Right else Enum.NormalId.Left) else (if aLow then Enum.NormalId.Back else Enum.NormalId.Front)
 			local tA, sA = signFor(rb, info.level)
 			local tB, sB = signFor(ra, info.level)
-			plateText(p, faceToA, tA, sA)
-			plateText(p, faceToB, tB, sB)
+			plateText(p, faceToA, destTitle(tA), sA)
+			plateText(p, faceToB, destTitle(tB), sB)
 		else
 			local look = Look[b.kind] or { "Brass", Mat.Metal }
 			local parent = if b.kind == "DoorPost" or b.kind == "Lintel" then doorsFolder else wallsFolder

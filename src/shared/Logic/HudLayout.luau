@@ -19,6 +19,12 @@ function HudLayout.jumpRect(w: number, h: number)
 	return { x = w - 170, y = h - 210, w = 120, h = 120 }
 end
 
+-- v1.6.5: gap above the action buttons for bars (lantern): the key/glyph badge pokes 6% of the
+-- button above it, so leave that plus 8 px.
+function HudLayout.glyphGap(btn: number): number
+	return math.ceil(btn * 0.06) + 8
+end
+
 -- Dynamic thumbstick: touches start in the bottom-left area of the screen.
 function HudLayout.thumbRect(w: number, h: number)
 	return { x = 0, y = h * 0.5, w = w * 0.4, h = h * 0.5 }
@@ -56,7 +62,7 @@ local function portrait(w: number, h: number, touch: boolean)
 	el.Toast = { x = 10, y = el.Reboot.y + el.Reboot.h + 6, w = cw, h = 24 * s }
 	local below = el.Toast.y + el.Toast.h + 8
 	local inv = if small then 1 else s
-	el.Inventory = { x = 10, y = below, w = 216 * inv, h = 62 * inv }
+	el.Inventory = { x = 10, y = below, w = 216 * inv, h = 66 * inv }
 	group.Inventory = "match"
 	local compW = w - (el.Inventory.x + el.Inventory.w) - 16
 	el.Compass = { x = w - compW - 10, y = below, w = compW, h = 34 * s }
@@ -80,7 +86,7 @@ local function portrait(w: number, h: number, touch: boolean)
 		group["Button" .. i] = "match"
 	end
 	local colTop = el.Button3.y
-	el.Battery = { x = bx - 30 * s, y = colTop - 8 - 14 * s, w = btn + 30 * s, h = 14 * s }
+	el.Battery = { x = bx - 30 * s, y = colTop - HudLayout.glyphGap(btn) - 14 * s, w = btn + 30 * s, h = 14 * s }
 	group.Battery = "match"
 	local cardW = math.min(w * 0.9, 460 * s)
 	L.modal = {
@@ -94,7 +100,20 @@ local function portrait(w: number, h: number, touch: boolean)
 	return L
 end
 
-function HudLayout.compute(w: number, h: number, touch: boolean, console: boolean?)
+-- v1.6.5: Roblox's default chat window (TextChatService) sits top-left under the topbar and
+-- drew its lines over our SHOP button. Landscape HUDs start the left column below the chat
+-- window. At runtime Hud reads ChatWindowConfiguration.AbsolutePosition/AbsoluteSize (union with
+-- the input bar) and takes the larger of that and this estimate; tests use the estimate.
+-- Touch landscape sets ChatWindowConfiguration.HeightScale = 0.6 (range 0.5-1.5), hence 0.24 h.
+function HudLayout.chatEstimate(w: number, h: number, touch: boolean, console: boolean?)
+	if h > w and not console then
+		return nil
+	end
+	local safe = HudLayout.safeRect(w, h, console)
+	return { x = safe.x, y = safe.y, w = math.min(w * 0.3, 360), h = h * (if touch then 0.24 else 0.3) }
+end
+
+function HudLayout.compute(w: number, h: number, touch: boolean, console: boolean?, chat: { x: number, y: number, w: number, h: number }?)
 	if h > w and not console then
 		return portrait(w, h, touch)
 	end
@@ -106,8 +125,13 @@ function HudLayout.compute(w: number, h: number, touch: boolean, console: boolea
 		elseif small then 0.75
 		elseif touch and minAxis >= 700 then 1.15
 		else 1
-	local L = { small = small, scale = s, touch = touch, console = console == true, el = {}, group = {} }
+	local L = { small = small, scale = s, touch = touch, console = console == true, el = {}, group = {}, chat = chat }
 	local el, group = L.el, L.group
+	-- top of the left column: below the chat window when it covers the top-left corner
+	local colTop = Y0 + 4
+	if chat and chat.x < X0 + 10 + 216 * s and chat.y < Y0 + H * 0.5 then
+		colTop = math.max(colTop, chat.y + chat.h + 6)
+	end
 	local pillW, pillH = 220 * s, 30 * s
 	el.Timer = { x = X0 + (W - pillW) / 2, y = Y0 + 4, w = pillW, h = pillH }
 	local objW = math.min(W * 0.6, 420 * s)
@@ -115,13 +139,13 @@ function HudLayout.compute(w: number, h: number, touch: boolean, console: boolea
 	el.Reboot = { x = X0 + (W - pillW) / 2, y = el.Objective.y + el.Objective.h + 4, w = pillW, h = 16 * s }
 	local toastW = math.min(W * 0.6, 400 * s)
 	el.Toast = { x = X0 + (W - toastW) / 2, y = el.Reboot.y + el.Reboot.h + 6, w = toastW, h = 24 * s }
-	el.RoleChip = { x = X0 + 10, y = Y0 + 4, w = 150 * s, h = 30 * s }
+	el.RoleChip = { x = X0 + 10, y = colTop, w = 150 * s, h = 30 * s }
 	el.SettingsMini = { x = el.RoleChip.x + el.RoleChip.w + 6, y = el.RoleChip.y, w = 30 * s, h = 30 * s }
 	el.FloorBadge = { x = X0 + 10, y = el.RoleChip.y + el.RoleChip.h + 4, w = 170 * s, h = 20 * s }
 	group.FloorBadge = "match"
 	-- carried items: 3 x 3 tappable hotbar (9 item kinds); phones keep the full 216 px so labels stay legible
 	local inv = if small then 1 else s
-	el.Inventory = { x = X0 + 10, y = el.FloorBadge.y + el.FloorBadge.h + 4, w = 216 * inv, h = 62 * inv }
+	el.Inventory = { x = X0 + 10, y = el.FloorBadge.y + el.FloorBadge.h + 4, w = 216 * inv, h = 66 * inv }
 	group.Inventory = "match"
 	el.InfoButton = { x = X0 + 10, y = el.Inventory.y + el.Inventory.h + 6, w = 32 * inv, h = 32 * inv }
 	group.InfoButton = "match"
@@ -159,7 +183,7 @@ function HudLayout.compute(w: number, h: number, touch: boolean, console: boolea
 		group["Button" .. i] = "match"
 	end
 	local rowW = 3 * btn + 2 * gap
-	el.Battery = { x = right - rowW, y = bottom - btn - 8 - 14 * s, w = rowW, h = 14 * s }
+	el.Battery = { x = right - rowW, y = bottom - btn - HudLayout.glyphGap(btn) - 14 * s, w = rowW, h = 14 * s }
 	group.Battery = "match"
 	-- modal cards / panels (centre; not part of the overlap check, must fit the safe area)
 	local cardW = math.min(W * 0.72, 460 * s)
@@ -175,6 +199,11 @@ function HudLayout.compute(w: number, h: number, touch: boolean, console: boolea
 	}
 	return L
 end
+
+HudLayout.LeftColumn = {
+	RoleChip = true, SettingsMini = true, FloorBadge = true, Inventory = true, InfoButton = true, Guide = true,
+	MenuShop = true, MenuClass = true, MenuQuests = true, MenuSettings = true,
+}
 
 function HudLayout.overlaps(a, b): boolean
 	return a.x < b.x + b.w and b.x < a.x + a.w and a.y < b.y + b.h and b.y < a.y + a.h
@@ -203,6 +232,15 @@ function HudLayout.validate(L, w: number, h: number)
 			local together = ga == nil or gb == nil or ga == gb
 			if together and HudLayout.overlaps(L.el[names[i]], L.el[names[j]]) then
 				table.insert(problems, names[i] .. " overlaps " .. names[j])
+			end
+		end
+	end
+	if L.chat then
+		-- the left column (our buttons/hotbar) must clear it; the centred timer/objective text
+		-- may sit beside or under a wide chat window on narrow screens (text over text, no taps)
+		for _, n in names do
+			if HudLayout.LeftColumn[n] and HudLayout.overlaps(L.el[n], L.chat) then
+				table.insert(problems, n .. " under the chat window")
 			end
 		end
 	end

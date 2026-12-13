@@ -25,8 +25,9 @@ Decor.Themes = {
 	library = T({ wall = "Forest", wallMat = "Fabric", wain = "Mahogany", wainMat = "Wood", floor = "Walnut", floorMat = "WoodPlanks",
 		ceil = "Mahogany", ceilMat = "Wood", light = { 255, 186, 110 }, trim = "Brass",
 		kit = "library", art = { "portrait", "blueprint", "clock" }, artCount = 2, rug = "Burgundy", plants = 1 }),
-	billiard = T({ wall = "Plum", wallMat = "Fabric", wain = "WalnutDark", wainMat = "Wood", floor = "Forest", floorMat = "Fabric",
-		p = { kind = "carpet", a = "Forest", b = "Gold", cell = 2 }, ceil = "WalnutDark", ceilMat = "Wood", light = { 255, 220, 150 }, trim = "Copper",
+	-- v1.6.5: wood floor + a burgundy rug under the table (the green carpet matched the felt)
+	billiard = T({ wall = "Plum", wallMat = "Fabric", wain = "WalnutDark", wainMat = "Wood", floor = "Walnut", floorMat = "WoodPlanks",
+		rug = "Burgundy", ceil = "WalnutDark", ceilMat = "Wood", light = { 255, 220, 150 }, trim = "Copper",
 		kit = "billiard", art = { "portrait", "landscape", "banner" }, artCount = 3, plants = 2 }),
 	music = T({ wall = "Rose", wallMat = "Fabric", wain = "Ivory", wainMat = "Wood", floor = "Parquet", floorMat = "WoodPlanks",
 		ceil = "Ivory", ceilMat = "SmoothPlastic", light = { 255, 190, 200 }, trim = "Gold",

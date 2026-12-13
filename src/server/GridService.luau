@@ -103,7 +103,7 @@ local function ensurePrompts()
 		ip.HoldDuration = 1
 		ip.MaxActivationDistance = 8
 		ip.RequiresLineOfSight = false
-		ip.UIOffset = Vector2.new(0, 60)
+		ip.UIOffset = Vector2.new(0, 90) -- v1.6.5: well below the breaker label
 		ip.KeyboardKeyCode = Enum.KeyCode.R
 		ip:SetAttribute("ForRole", "Any")
 		ip:SetAttribute("ForPhase", "Day")
